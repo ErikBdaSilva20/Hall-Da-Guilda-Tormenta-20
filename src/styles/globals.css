@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel/Cinzel-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../assets/fonts/IM-Fell-English/IMFellEnglish-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../assets/fonts/IM-Fell-English/IMFellEnglish-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("../assets/fonts/Lora/Lora-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("../assets/fonts/Lora/Lora-Italic-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MedievalSharp";
+  src: url("../assets/fonts/MedievalSharp/MedievalSharp.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  /* Lora é a fonte de corpo padrão da aplicação inteira (UI-ASSETS-IDEIAS.md §1) */
+  --font-sans: "Lora", ui-serif, Georgia, serif;
+  --font-heading: "Cinzel", ui-serif, Georgia, serif;
+  --font-heading-alt: "IM Fell English", ui-serif, Georgia, serif;
+  --font-display: "MedievalSharp", cursive;
+
+  /* Paleta de tons naturais (docs/08-design-system.md §Paleta): madeira, couro,
+     pedra, pergaminho, dourado — sem hex definidos na Direção Artística, valores
+     escolhidos aqui para não saturar e priorizar contraste de leitura. */
+  --color-wood-950: #241811;
+  --color-wood-900: #3b2a1e;
+  --color-wood-700: #5c4030;
+  --color-leather-700: #6b4226;
+  --color-leather-500: #8a5a35;
+  --color-stone-600: #7d7669;
+  --color-parchment-100: #f3e8cf;
+  --color-parchment-200: #ead9b8;
+  --color-parchment-300: #d8c193;
+  --color-gold-500: #b8860b;
+  --color-gold-400: #cf9f2e;
+}
