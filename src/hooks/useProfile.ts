@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './useAuth'
-import { getProfile, type Profile } from '@/services/profile'
+import { getProfile, updateProfile as updateProfileService, type Profile, type ProfileUpdates } from '@/services/profile'
 
 export function useProfile() {
   const { user } = useAuth()
@@ -29,5 +29,11 @@ export function useProfile() {
     }
   }, [user?.id])
 
-  return { profile, loading, error }
+  async function updateProfile(updates: ProfileUpdates) {
+    if (!user?.id) return
+    const result = await updateProfileService(user.id, updates)
+    setProfile((prev) => (prev ? { ...prev, nome: result.nome, avatarUrl: result.avatarUrl } : prev))
+  }
+
+  return { profile, loading, error, updateProfile }
 }

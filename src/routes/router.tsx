@@ -3,6 +3,7 @@ import { Signup } from '@/pages/Signup'
 import { Login } from '@/pages/Login'
 import { Hall } from '@/pages/Hall'
 import { Profile } from '@/pages/Profile'
+import { Banco } from '@/pages/Banco'
 import { RequireAuth } from '@/routes/RequireAuth'
 
 export const router = createBrowserRouter([
@@ -14,6 +15,7 @@ export const router = createBrowserRouter([
     children: [
       { path: '/hall', element: <Hall /> },
       { path: '/perfil', element: <Profile /> },
+      { path: '/banco', element: <Banco /> },
     ],
   },
 ])
