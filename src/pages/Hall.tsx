@@ -1,11 +1,16 @@
-import { useNavigate, Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { GuildButton } from '@/components/GuildButton'
+import { GuildDialog } from '@/components/GuildDialog'
 import { useAuth } from '@/hooks/useAuth'
+import { useTypewriter } from '@/hooks/useTypewriter'
+import { dialogos } from '@/configs/dialogos'
 
 /** Placeholder — implementação completa (novidades, avisos, atalhos) é a Story 1.5. */
 export function Hall() {
   const navigate = useNavigate()
   const { user, signOut } = useAuth()
+  const boasVindas = dialogos.hallBoasVindas
+  const dialogue = useTypewriter(boasVindas.texto, { speed: 15 })
 
   async function handleSignOut() {
     await signOut()
@@ -23,6 +28,10 @@ export function Hall() {
       <GuildButton variant="secondary" onClick={handleSignOut}>
         Sair
       </GuildButton>
+
+      <GuildDialog id={boasVindas.id} title={boasVindas.titulo} npcImage={boasVindas.npcImage} footer={boasVindas.footer}>
+        {dialogue.text}
+      </GuildDialog>
     </main>
   )
 }

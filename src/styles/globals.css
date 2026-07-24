@@ -68,3 +68,71 @@
   --color-gold-500: #b8860b;
   --color-gold-400: #cf9f2e;
 }
+
+/* Cursor temático global (substitui o cursor padrão do SO em toda a aplicação). */
+* {
+  cursor: url("../assets/images/ui/Cursor.webp"), auto;
+}
+
+/* Animações do GuildDialog — @keyframes complexos ficam aqui, não injetados via JSX
+   (docs/08-design-system.md: Tailwind cobre o resto, CSS só para o que ele genuinely
+   não cobre bem). */
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-to-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+.animate-dialog-in-left {
+  animation: slide-in-from-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dialog-in-right {
+  animation: slide-in-from-right 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dialog-out-left {
+  animation: slide-out-to-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dialog-out-right {
+  animation: slide-out-to-right 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
